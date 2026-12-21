@@ -11,6 +11,7 @@ add_library(search_lib
     src/document.cpp
     src/tokenizer.cpp
     src/relevance.cpp
+    src/spellchecker.cpp
 )
 
 target_include_directories(search_lib
@@ -30,10 +31,11 @@ include(FetchContent)
 FetchContent_Declare(json GIT_REPOSITORY https://github.com/nlohmann/json.git GIT_TAG v3.11.3)
 FetchContent_Declare(rapidcsv GIT_REPOSITORY https://github.com/d99kris/rapidcsv.git GIT_TAG v8.84)
 FetchContent_Declare(OpenXLSX GIT_REPOSITORY https://github.com/troldal/OpenXLSX.git GIT_TAG master)
+FetchContent_Declare(rapidfuzz GIT_REPOSITORY https://github.com/rapidfuzz/rapidfuzz-cpp.git GIT_TAG v3.3.2)
 
 set(OPENXLSX_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
 set(OPENXLSX_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(OPENXLSX_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(json rapidcsv OpenXLSX)
+FetchContent_MakeAvailable(json rapidcsv OpenXLSX rapidfuzz)
 
-target_link_libraries(search_lib PUBLIC  nlohmann_json::nlohmann_json PRIVATE rapidcsv OpenXLSX::OpenXLSX)
+target_link_libraries(search_lib PUBLIC  nlohmann_json::nlohmann_json PRIVATE rapidcsv OpenXLSX::OpenXLSX rapidfuzz::rapidfuzz)

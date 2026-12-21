@@ -2,6 +2,7 @@
 #include "document.hpp"
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace search_lib {
 struct Relevance {
