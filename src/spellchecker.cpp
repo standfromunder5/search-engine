@@ -60,9 +60,4 @@ Result SpellChecker::check(const std::vector<std::string>& query_tokens) const {
     return result;
 }
 
-std::size_t SpellChecker::frequency(const std::string& token) const {
-    const auto it = dict.find(token);
-    return it == dict.end()? 0:it->second;
-}
-
 }
