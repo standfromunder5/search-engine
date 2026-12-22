@@ -1,7 +1,14 @@
 ## Сборка проекта:
 
 `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`
+
 `cmake --build build`
+
+### Отладочная сборка:
+
+`cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug`
+
+`cmake --build build-debug`
 
 ## Запуск:
 
@@ -19,3 +26,7 @@ add_library(search_lib
     src/xxx-reader.cpp
 )
 ```
+
+## Запуск юнит-тестов (запускать в отладочой сборке):
+
+`ctest --test-dir build-debug --output-on-failure`
