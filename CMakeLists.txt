@@ -12,6 +12,8 @@ add_library(search_lib
     src/tokenizer.cpp
     src/relevance.cpp
     src/spellchecker.cpp
+    src/output.cpp
+    src/ranking.cpp
 )
 
 target_include_directories(search_lib

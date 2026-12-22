@@ -3,7 +3,6 @@
 #include <vector>
 #include <filesystem>
 #include <unordered_map>
-#include <functional>
 
 namespace search_lib {
 class DocumentReader {

@@ -6,12 +6,6 @@
 #include <vector>
 
 namespace search_lib {
-
-struct Change {
-    std::string original;
-    std::optional<std::string> corrected;
-};
-
 struct Result {
     std::vector<std::string> tokens;
     std::vector<std::pair<std::string, std::string>> changes;
